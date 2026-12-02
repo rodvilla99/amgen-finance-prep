@@ -159,9 +159,22 @@ renderLesson();
     const date = new Date(data.updatedAt);
     if (!Number.isNaN(date.getTime())) {
       const formatted = new Intl.DateTimeFormat("en-US", { month: "long", day: "numeric", year: "numeric", timeZone: "America/Indianapolis" }).format(date);
-      document.getElementById("newsUpdated").textContent = "Official feed last refreshed " + formatted + " · " + safeItems.length + " releases · Amgen Investor Relations.";
+      document.getElementById("newsUpdated").textContent = "Saved news snapshot reviewed " + formatted + " · " + safeItems.length + " releases · Amgen Investor Relations source.";
     }
   } catch (error) {
     // Keep the last saved, source-linked cards visible when refresh data is unavailable.
   }
 })();
+
+function renderCurrentDate() {
+  const now = new Date();
+  const shortDate = new Intl.DateTimeFormat("en-US", { month: "short", day: "numeric", year: "numeric" }).format(now).toUpperCase();
+  const fullDate = new Intl.DateTimeFormat("en-US", { month: "long", day: "numeric", year: "numeric" }).format(now);
+  const isoDate = [now.getFullYear(), String(now.getMonth() + 1).padStart(2, "0"), String(now.getDate()).padStart(2, "0")].join("-");
+  const badge = document.getElementById("todayDate");
+  const footerDate = document.getElementById("currentDate");
+  if (badge) { badge.textContent = "TODAY · " + shortDate; badge.dateTime = isoDate; }
+  if (footerDate) { footerDate.textContent = fullDate; footerDate.dateTime = isoDate; }
+}
+renderCurrentDate();
+window.setInterval(renderCurrentDate, 60 * 1000);
