@@ -40,7 +40,7 @@ def display_date(value: str) -> str:
 def main() -> None:
     request = Request(
         FEED_URL,
-        headers={"User-Agent": "AmgenFinanceStudyHub/1.0 (+official RSS refresh)"},
+        headers={"User-Agent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36", "Accept": "application/rss+xml, application/xml;q=0.9, text/xml;q=0.8, */*;q=0.5", "Referer": "https://investors.amgen.com/"},
     )
     with urlopen(request, timeout=30) as response:
         payload = response.read()
