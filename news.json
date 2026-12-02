@@ -1,26 +1,48 @@
 {
-  "updatedAt": "2026-12-01T13:30:00Z",
+  "updatedAt": "2026-12-01",
+  "source": "https://investors.amgen.com/rss/news-releases.xml",
   "items": [
     {
-      "title": "Amgen secures a pathway for U.S. launch of biosimilar to Opdivo following settlement",
-      "link": "https://www.amgen.com/newsroom/press-releases/2026/11/amgen-secures-pathway-for-u-s--launch-of-biosimilar-to-opdivo-following-settlement-agreement",
+      "title": "AMGEN SECURES PATHWAY FOR U.S. LAUNCH OF BIOSIMILAR TO OPDIVO® FOLLOWING SETTLEMENT AGREEMENT",
+      "link": "https://investors.amgen.com/news-releases/news-release-details/amgen-secures-pathway-us-launch-biosimilar-opdivor-following",
       "publishedAt": "Nov 24, 2026",
       "category": "Biosimilars",
-      "summary": "Amgen announced a settlement that establishes a future U.S. launch pathway. The release does not provide a revenue forecast for a launch."
+      "summary": "Amgen announced a settlement that sets a U.S. launch pathway for ABP 206 on October 1, 2028, subject to FDA approval. The release does not provide a revenue forecast."
     },
     {
-      "title": "Amgen announces positive Phase 3 results for dazodalibep in Sjögren’s disease",
-      "link": "https://www.amgen.com/newsroom/press-releases/2026/11/amgen-announces-positive-phase-3-results-for-dazodalibep-in-sjgrens-disease",
+      "title": "AMGEN TO PRESENT AT CITI'S 2026 GLOBAL HEALTHCARE CONFERENCE",
+      "link": "https://investors.amgen.com/news-releases/news-release-details/amgen-present-citis-2026-global-healthcare-conference",
+      "publishedAt": "Nov 23, 2026",
+      "category": "Company event",
+      "summary": "Amgen announced a scheduled presentation by CFO Thomas Dittrich and EVP Murdo Gordon at Citi's 2026 Global Healthcare Conference on December 1, 2026."
+    },
+    {
+      "title": "AMGEN TO PRESENT AT THE 9TH ANNUAL EVERCORE ISI HEALTHCONX CONFERENCE",
+      "link": "https://investors.amgen.com/news-releases/news-release-details/amgen-present-9th-annual-evercore-isi-healthconx",
+      "publishedAt": "Nov 23, 2026",
+      "category": "Company event",
+      "summary": "Amgen announced a scheduled presentation by CFO Thomas Dittrich and EVP Murdo Gordon at the Evercore ISI HealthCONx Conference on December 1, 2026."
+    },
+    {
+      "title": "AMGEN ANNOUNCES POSITIVE PHASE 3 RESULTS FOR DAZODALIBEP IN SJÖGREN'S DISEASE",
+      "link": "https://investors.amgen.com/news-releases/news-release-details/amgen-announces-positive-phase-3-results-dazodalibep-sjogrens",
       "publishedAt": "Nov 11, 2026",
       "category": "Clinical results",
-      "summary": "Amgen reported Phase 3 study results. A study announcement is not itself a regulatory approval, launch date, or revenue forecast."
+      "summary": "Amgen announced Phase 3 study results for dazodalibep. The announcement alone does not establish regulatory approval, launch timing, or revenue."
     },
     {
-      "title": "Amgen reports third quarter 2026 financial results",
-      "link": "https://www.amgen.com/newsroom/press-releases/2026/11/amgen-reports-third-quarter-2026-financial-results",
-      "publishedAt": "Nov 3, 2026",
-      "category": "Quarterly results",
-      "summary": "Amgen reported Q3 revenue growth and GAAP and non-GAAP financial measures, along with its FY2026 outlook."
+      "title": "NEW DATA AT AHA 2026 DEMONSTRATES THE VALUE OF TREATMENT WITH REPATHA® EARLIER IN THE CARDIOVASCULAR RISK CONTINUUM",
+      "link": "https://investors.amgen.com/news-releases/news-release-details/new-data-aha-2026-demonstrates-value-treatment-repathar-earlier",
+      "publishedAt": "Nov 9, 2026",
+      "category": "Clinical evidence",
+      "summary": "Amgen described analyses of Repatha at AHA 2026, including VESALIUS-CV and a long-term FOURIER external-control analysis. See the release for study details."
+    },
+    {
+      "title": "REPATHA® LOWERS RISK OF HEART ATTACKS BY 20% COMPARED WITH EZETIMIBE IN A LARGE REAL-WORLD STUDY",
+      "link": "https://investors.amgen.com/news-releases/news-release-details/repathar-lowers-risk-heart-attacks-20-compared-ezetimibe-large",
+      "publishedAt": "Nov 5, 2026",
+      "category": "Clinical evidence",
+      "summary": "Amgen reported findings from a real-world study comparing Repatha and ezetimibe. The linked release describes the study population and reported outcomes."
     }
   ]
 }
