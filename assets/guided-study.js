@@ -1,180 +1,173 @@
-const amgenSources = {
-  annual: { name: "Amgen FY2025 Form 10-K", url: "https://www.sec.gov/Archives/edgar/data/318154/000031815426000010/amgn-20251231.htm" },
-  values: { name: "Amgen Mission and Values", url: "https://www.amgen.com/about/mission-and-values" },
-  fslpd: { name: "Amgen MBA Intern · FSLDP posting", url: "https://careers.amgen.com/en/job/washington/mba-intern-finance-and-strategy-leadership-development-program-summer-2027/87/99856557264" },
-  quarter: { name: "Amgen Q3 2026 earnings release", url: "https://www.amgen.com/newsroom/press-releases/2026/11/amgen-reports-third-quarter-2026-financial-results" },
-  newsroom: { name: "Amgen official press releases", url: "https://www.amgen.com/newsroom/press-releases" }
+const src = {
+  annual: { name: "FY2025 Form 10-K", url: "https://www.sec.gov/Archives/edgar/data/318154/000031815426000010/amgn-20251231.htm" },
+  q3: { name: "Q3 2026 results release", url: "https://www.sec.gov/Archives/edgar/data/318154/000031815426000153/amgn-20260930earningsrelea.htm" },
+  q3q: { name: "Q3 2026 Form 10-Q", url: "https://www.sec.gov/Archives/edgar/data/318154/000031815426000155/amgn-20260930.htm" },
+  fslpd: { name: "Summer 2027 FSLDP posting", url: "https://careers.amgen.com/en/job/washington/mba-intern-finance-and-strategy-leadership-development-program-summer-2027/87/99856557264" }
 };
-
-const studyLessons = [
-  { evidence: "Company filing · FY2025 Form 10-K", title: "What Amgen is", fact: "Amgen describes itself as a biotechnology company that discovers, develops, manufactures, and delivers human therapeutics. The FY2025 Form 10-K reports one operating segment: human therapeutics.", explain: "This is the starting point for learning the company. The filing gives the company-level description; later lessons look at products, financial statements, risks, and program details separately.", source: amgenSources.annual, note: "Company-reported description.", question: "What operating segment does Amgen report?", options: ["Human therapeutics", "Retail pharmacy operations", "Medical devices", "Hospital services"], answer: 0, feedback: "The Form 10-K states that Amgen operates in one segment: human therapeutics." },
-  { evidence: "Amgen-published values", title: "Mission, values, and culture claims", fact: "Amgen’s stated mission is “To Serve Patients.” Its published values are: Be Science-Based; Compete Intensely and Win; Create Value for Patients, Staff and Stockholders; Be Ethical; Trust and Respect Each Other; Ensure Quality; Work in Teams; and Collaborate, Communicate and Be Accountable.", explain: "These are Amgen’s own published statements about its mission and values. Treat them as stated company values, not independent proof of every employee’s day-to-day experience. For an interview, connect a value to a real example from your own experience.", source: amgenSources.values, note: "Company-stated values; not an employee survey.", question: "Which is Amgen’s stated mission?", options: ["To Serve Patients", "To maximize annual sales", "To become the largest hospital network", "To focus on one therapeutic area"], answer: 0, feedback: "Amgen states its mission as “To Serve Patients.”" },
-  { evidence: "Company filing · reporting structure", title: "One segment, with product-level detail", fact: "The 10-K says Amgen has one reportable segment, human therapeutics, and also presents revenue by product and customer geography.", explain: "How to read it: consolidated segment reporting and product-level revenue detail can appear in the same filing. Looking at the product and geography tables shows the detail Amgen discloses; it does not create additional reportable segments.", source: amgenSources.annual, note: "The interpretation is a reading aid based on the 10-K’s segment and revenue disclosures.", question: "Does one reportable segment mean the 10-K has no product-level revenue detail?", options: ["No. The filing also presents revenue by product and geography.", "Yes. It only reports one company-wide number.", "Yes. Product revenue is not disclosed.", "No. Each product is a separate reportable segment."], answer: 0, feedback: "The filing reports one operating segment and separately provides product and geographic revenue detail." },
-  { evidence: "Official Amgen Careers posting", title: "What the Summer 2027 internship says", fact: "The posting describes exposure across Finance & Strategy, a timely project tied to strategic and tactical goals, and a week-long multidisciplinary case study covering revenue and expense forecasting, operations, and sales and marketing. Successful summer interns are considered for a full-time FSLDP position; the FSLDP is a three-year rotation program.", explain: "Pay attention to the exact wording: “considered” is not a guaranteed full-time offer. The posting names broad exposure and case-study areas; it does not promise an intern a particular team or project.", source: amgenSources.fslpd, note: "Program and case-study details from the live official internship posting.", question: "Which topics does the posting explicitly name for the week-long case study?", options: ["Revenue and expense forecasting, operations, and sales and marketing", "Tax audits only", "Drug approval decisions only", "Treasury debt issuance only"], answer: 0, feedback: "The posting names revenue and expense forecasting, operations, and sales and marketing." },
-  { evidence: "Amgen flyer supplied by the dashboard author · pp. 2–3", title: "Finance and strategy areas in the Amgen flyer", fact: "The flyer names Planning & Analysis areas including Corporate, Sales & Marketing, Research & Development, Operations, and U.S. Revenue Planning. It also names Treasury, Accounting, Corporate Audit, Tax, Business Development, Corporate Strategy, Product Analytics & Insights, and Tech & Workforce Strategy.", explain: "The function cards above reproduce the flyer’s named areas and example work. The flyer is the source for this detailed list; the public job posting supports broad Finance & Strategy exposure but does not list every team. Neither source says an intern will rotate through all of these areas.", source: amgenSources.fslpd, note: "Detailed function list: Amgen FSLDP flyer you supplied. The linked public posting confirms broad program scope, not every flyer detail.", question: "Which activities does the flyer list under Treasury?", options: ["Capital planning, capital markets, and cash management", "Clinical trial enrollment and medical writing", "Product labeling and FDA review", "External asset valuation and deal sourcing"], answer: 0, feedback: "The Amgen flyer lists capital planning, capital markets, and cash management under Treasury." },
-  { evidence: "SEC filing · how to navigate a 10-K", title: "Read a Form 10-K in a useful order", fact: "Amgen’s FY2025 10-K contains Business (Item 1), Risk Factors (Item 1A), Management’s Discussion and Analysis (Item 7), and Financial Statements and Supplementary Data (Item 8).", explain: "A practical study sequence is: understand the business, identify the disclosed risks, read management’s explanation of the year, then check the financial statements and notes. This is a study method, not an Amgen instruction.", source: amgenSources.annual, note: "Section names are from Amgen’s filed annual report. The suggested reading order is a study aid.", question: "Which 10-K section contains management’s discussion of results and trends?", options: ["Item 7 · Management’s Discussion and Analysis", "Item 1A · Risk Factors", "Item 8 · Financial Statements only", "The cover page"], answer: 0, feedback: "Item 7 is Management’s Discussion and Analysis (MD&A)." },
-  { evidence: "Calculated from Amgen FY2025 GAAP amounts", title: "Build the FY2025 margin calculations", fact: "Amgen reported FY2025 revenue of $36.751B, cost of sales of $12.037B, operating income of $9.080B, and net income of $7.711B. The margin percentages are calculations using total revenue as the denominator.", explain: "Follow the denominator. Gross margin uses gross profit (revenue less cost of sales); operating margin uses operating income; net margin uses net income. Gross profit and the displayed percentages are calculations from reported line items, not quoted guidance.", source: amgenSources.annual, note: "FY2025 GAAP amounts are company-reported; the ratios below are calculated and rounded.", question: "Using the FY2025 figures, operating margin is closest to which answer?", options: ["24.7%", "21.0%", "67.2%", "19.8%"], answer: 0, feedback: "$9.080B operating income ÷ $36.751B revenue ≈ 24.7%." },
-  { evidence: "Company results · Q3 2026", title: "Separate actual results from guidance", fact: "For Q3 2026, Amgen reported revenue of $10.365B, up 8% year over year, and GAAP operating income of $3.710B, up 47%. On November 3, 2026, management expected FY2026 revenue of $38.9B–$39.7B.", explain: "The quarter’s figures are reported results. The full-year range is management guidance as of the earnings release date, not actual full-year revenue. Amgen also presents GAAP and non-GAAP measures; use the reconciliation and keep periods and denominators aligned.", source: amgenSources.quarter, note: "Company-reported Q3 actuals and FY2026 outlook as of November 3, 2026. Outlook can change.", question: "Which figure is management guidance rather than a completed-period result?", options: ["FY2026 revenue range of $38.9B–$39.7B", "Q3 2026 revenue of $10.365B", "Q3 2026 GAAP operating income of $3.710B", "Q3 2026 revenue growth of 8%"], answer: 0, feedback: "The $38.9B–$39.7B range is the company’s full-year outlook, not a completed-year result." },
-  { evidence: "Company filing · competition and official news", title: "Read competition and news without overclaiming", fact: "Amgen’s 10-K describes competition from biosimilars and generics and says its product-competitor list is not exhaustive. Amgen’s newsroom publishes product, pipeline, and financial announcements; November 2026 releases include a biosimilar launch-pathway announcement, Phase 3 results, and Q3 results.", explain: "Separate the released fact from the finance question. A study result or settlement announcement may raise planning questions, but unless Amgen reports a quantified effect, do not turn it into a sales forecast, approval, or launch date.", source: amgenSources.newsroom, note: "Competitor risk: FY2025 Form 10-K. News: Amgen’s official newsroom; open individual releases for exact wording.", question: "What does Amgen say about the competitor list in its 10-K?", options: ["It is not exhaustive.", "It is a complete ranking of every competitor.", "It guarantees future market share.", "It includes only company-level peers."], answer: 0, feedback: "Amgen says the competitor list for its principal products is not exhaustive." }
+const parts = [
+  ["The financial map", "Understand the company, reporting periods, and three statements."],
+  ["The revenue engine", "Break sales into drivers and read product-level competition."],
+  ["Margins and investment", "Calculate profitability and understand R&D spending."],
+  ["Cash, capital, and risk", "Bridge earnings to cash, treasury, and taxes."],
+  ["Finance partner and interview", "Connect the concepts to FSLDP and an illustrative case."]
 ];
-
-let studyIndex = 0;
-let studyAnswers = Array(studyLessons.length).fill(null);
-const lessonEvidence = document.getElementById("lessonEvidence");
-const lessonCounter = document.getElementById("lessonCounter");
-const courseProgress = document.getElementById("courseProgress");
-const lessonTitle = document.getElementById("lessonTitle");
-const lessonFact = document.getElementById("lessonFact");
-const lessonExplanation = document.getElementById("lessonExplanation");
-const lessonSource = document.getElementById("lessonSource");
-const lessonSourceNote = document.getElementById("lessonSourceNote");
-const lessonQuestion = document.getElementById("lessonQuestion");
-const lessonOptions = document.getElementById("lessonOptions");
-const lessonFeedback = document.getElementById("lessonFeedback");
-const lessonPrevious = document.getElementById("lessonPrevious");
-const lessonNext = document.getElementById("lessonNext");
-const courseProgressText = document.getElementById("courseProgressText");
-const restartCourse = document.getElementById("restartCourse");
-const courseFinalLink = document.getElementById("courseFinalLink");
-const marginLab = document.getElementById("marginLab");
-
-function renderLesson() {
-  const lesson = studyLessons[studyIndex];
-  const savedAnswer = studyAnswers[studyIndex];
-  lessonEvidence.textContent = lesson.evidence;
-  lessonCounter.textContent = "Step " + (studyIndex + 1) + " of " + studyLessons.length;
-  courseProgress.value = studyIndex + 1;
-  courseProgressText.textContent = "Step " + (studyIndex + 1) + " of " + studyLessons.length;
-  lessonTitle.textContent = lesson.title;
-  lessonFact.textContent = lesson.fact;
-  lessonExplanation.textContent = lesson.explain;
-  lessonSource.href = lesson.source.url;
-  lessonSource.textContent = "Source: " + lesson.source.name + " ↗";
-  lessonSourceNote.textContent = lesson.note;
-  lessonQuestion.textContent = lesson.question;
-  lessonOptions.replaceChildren();
-  lessonFeedback.textContent = "";
-  lessonPrevious.disabled = studyIndex === 0;
-  lessonPrevious.hidden = false;
-  lessonNext.hidden = false;
-  lessonNext.disabled = savedAnswer === null;
-  lessonNext.textContent = studyIndex === studyLessons.length - 1 ? "Finish guided study" : "Next lesson";
-  restartCourse.hidden = true;
-  courseFinalLink.hidden = true;
-  marginLab.hidden = studyIndex !== 6;
-  lesson.options.forEach((option, index) => {
-    const button = document.createElement("button");
-    button.type = "button";
-    button.className = "lesson-option";
-    button.textContent = option;
-    if (savedAnswer !== null) {
-      button.disabled = true;
-      if (index === lesson.answer) button.classList.add("correct");
-      if (index === savedAnswer && savedAnswer !== lesson.answer) button.classList.add("incorrect");
-    } else {
-      button.addEventListener("click", () => answerLesson(index));
-    }
-    lessonOptions.appendChild(button);
+const lessons = [
+  { part:0, title:"Start with the financial map", summary:"The reportable segment, statements, and period labels.", source:src.annual, note:"FY2025 filing; audited annual period.", slides:[
+    {k:"START HERE",t:"One company, several finance questions",p:"Before opening a spreadsheet, ask: which business, which period, which accounting basis, and which decision?",l:"The 10-K is the annual anchor. A 10-Q and earnings release give quarterly results. Label facts, calculations, and your own analysis separately.",v:"statements"},
+    {k:"COMPANY FACT",t:"Amgen reports one segment",p:"The FY2025 Form 10-K reports one reportable segment: human therapeutics. The same filing also presents revenue by product and geography.",l:"One segment is a reporting classification. It does not mean the filing has no product detail or that every product has the same economics.",v:"segment"},
+    {k:"RECAP",t:"Three statements, three lenses",p:"The income statement summarizes results over a period; the balance sheet shows a position at a date; the cash-flow statement reconciles cash movements over a period.",l:"Profit is not cash. A balance-sheet number is not an annual flow. Keep the period and statement visible whenever you cite a figure.",v:"statements"}], quiz:[
+    ["What reportable segment does Amgen disclose?",["Human therapeutics","Retail pharmacy","Medical devices","Hospitals"],0,"The FY2025 10-K reports one segment: human therapeutics."],
+    ["Which comparison keeps periods aligned?",["Q3 2026 versus Q3 2025","Q3 2026 versus FY2025","One month versus a full year","A balance-sheet date versus annual income"],0,"Compare the same three-month period across years.",src.q3]]},
+  { part:0, title:"Separate product sales from revenue", summary:"See how product sales and other revenue roll into total revenue.", source:src.annual, note:"GAAP amounts from the FY2025 statements; USD.", slides:[
+    {k:"THE TOP LINE",t:"Revenue has components",p:"In FY2025, Amgen reported $36.751 billion total revenue: $35.148 billion product sales and $1.603 billion other revenue.",l:"Product sales and total revenue are not interchangeable. The line item you choose changes the growth rate and every margin that follows.",v:"revenue"},
+    {k:"COMPANY FACT",t:"Volume and price can move in different directions",p:"For FY2025, Amgen reported product sales growth of 10%, volume growth of 13%, and a 3% decline in net selling price.",l:"Treat these as disclosed drivers, not a complete forecast bridge. Mix, rounding, and other disclosed factors can affect how a result reconciles.",v:"drivers"},
+    {k:"RECAP",t:"Name the numerator",p:"When someone says “revenue grew,” ask: total revenue or product sales? Which period? What happened to volume and net price?",l:"State the line item and period before explaining a driver. That keeps your analysis checkable.",v:"revenue"}], quiz:[
+    ["Which was the largest component of FY2025 revenue?",["Product sales","Other revenue","Interest income","Tax credits"],0,"Product sales were $35.148B of $36.751B total revenue."],
+    ["What did Amgen report for FY2025 product sales?",["+10% growth; +13% volume; −3% net price","−10% growth; +3% volume; +13% net price","+13% growth; +10% volume; flat price","No product-level drivers"],0,"Those are Amgen’s FY2025 reported product-sales drivers; do not turn them into a forward forecast."]]},
+  { part:1, title:"Decompose product-sales drivers", summary:"Use the company’s own explanation of volume, price, and deductions.", source:src.q3, note:"Selected Q3 product results and driver descriptions.", slides:[
+    {k:"FORECAST LENS",t:"A variance needs a driver",p:"A product-sales result may differ because of units, net price, sales deductions, inventory timing, or mix.",l:"Build a bridge only from drivers supported by the source. Do not assume every impact adds up unless the company provides that bridge.",v:"drivers"},
+    {k:"Q3 EXAMPLE",t:"Repatha: volume-led growth",p:"Amgen reported Q3 2026 Repatha sales of $1.085 billion, up 37% year over year, primarily driven by volume growth.",l:"That is historical company-reported sales and a stated driver. It does not disclose product margin or guarantee the rate continues.",v:"repatha"},
+    {k:"RECAP",t:"Ask what changed before changing the forecast",p:"Was the variance driven by units, price, sales deductions, mix, or timing—and does the source say so?",l:"A past-quarter driver is evidence for a question, not automatically a future forecast input.",v:"bridge"}], quiz:[
+    ["What primary driver did Amgen cite for Repatha’s Q3 2026 growth?",["Volume growth","A tax benefit","Lower inventory","Debt refinancing"],0,"Amgen said Repatha’s 37% growth to $1.085B was primarily volume-driven."],
+    ["What is the best use of a Q3 product driver in a forecast?",["A scenario input to validate, clearly labeled","A guaranteed future growth rate","A substitute for the filing","A product margin estimate"],0,"Historical driver commentary supports analysis; it is not a promise of future performance."]]},
+  { part:1, title:"Read portfolio and competition signals", summary:"Products can move in different directions for different reasons.", source:src.q3, note:"Q3 product examples; the 10-K describes broader competitive risks.", slides:[
+    {k:"PORTFOLIO VIEW",t:"A single total hides product stories",p:"In Q3 2026, Amgen reported Repatha sales growth and a Prolia sales decline, with different stated drivers.",l:"A portfolio view asks what is growing, what is declining, and how large each product is. Sales alone do not reveal product profitability.",v:"portfolio"},
+    {k:"COMPETITIVE PRESSURE",t:"Prolia faced biosimilar competition",p:"Amgen reported Prolia sales of $632 million, down 45% year over year, as multiple biosimilars had launched globally. It cited 23% lower volume, with the remainder driven equally by lower net price and sales deductions.",l:"Use the source’s driver explanation. Do not invent a future market-share or margin impact.",v:"competition"},
+    {k:"RECAP",t:"Look at the product, then the company",p:"Ask which product moved, what driver Amgen stated, how large the change was, and what the filing says about competition.",l:"Keep historical results, competitive risks, and your forecast assumptions in separate sentences.",v:"portfolio"}], quiz:[
+    ["What did Amgen cite as a factor in Prolia’s Q3 2026 sales decline?",["Multiple global biosimilar launches","A new reportable segment","Higher cash balance","A tax credit"],0,"The company cited multiple biosimilar launches, lower volume, lower net price, and sales deductions."],
+    ["What can you infer about product margin from product sales alone?",["Not enough; product costs may not be disclosed on the same basis","It is always equal to company margin","It must be higher for faster-growing products","Nothing is ever disclosed"],0,"Revenue trend does not establish product profitability; check the disclosed cost detail and its limits."]]},
+  { part:2, title:"Calculate margins without changing the denominator", summary:"Practice GAAP margin math and the denominator check.", source:src.annual, note:"FY2025 figures are GAAP; percentages are calculations rounded to one decimal.", slides:[
+    {k:"FY2025 GAAP",t:"Margins turn dollars into ratios",p:"Amgen reported FY2025 revenue $36.751B, cost of sales $12.037B, operating income $9.080B, and net income $7.711B.",l:"Gross margin = (revenue − cost of sales) ÷ revenue. Operating margin = operating income ÷ revenue. Net margin = net income ÷ revenue.",v:"margins"},
+    {k:"CALCULATED",t:"FY2025 margin examples",p:"Using total revenue as the denominator gives approximately 67.2% gross, 24.7% operating, and 21.0% net margin.",l:"Show the numerator and denominator. These are calculations from filed GAAP line items, not separate guidance.",v:"margin-bars"},
+    {k:"DENOMINATOR CHECK",t:"The same phrase can use a different base",p:"Amgen’s Q3 release reports Q3 2026 GAAP operating income as 37.5% of product sales, not total revenue.",l:"Do not compare 37.5% directly with the FY2025 24.7% calculation without aligning period, accounting basis, and denominator.",v:"denominator"}], quiz:[
+    ["FY2025 operating income was $9.080B and revenue $36.751B. Calculated operating margin?",["24.7%","67.2%","21.0%","37.5%"],0,"$9.080B ÷ $36.751B ≈ 24.7%."],
+    ["Why is Q3 2026’s disclosed 37.5% not directly comparable here?",["It uses product sales as denominator; this FY2025 calculation uses total revenue","It is a tax rate","It is in euros","It is non-GAAP"],0,"Align periods, basis, and denominator before comparing margins.",src.q3]]},
+  { part:2, title:"Understand R&D as a portfolio investment", summary:"Read the 10-K’s disclosed R&D categories and uncertainty.", source:src.annual, note:"Company-reported FY2025 GAAP R&D expense; USD.", slides:[
+    {k:"FY2025 SPEND",t:"R&D is a major operating expense",p:"Amgen reported $7.272B of FY2025 R&D expense, up from $5.964B in FY2024. The 10-K cites investment in later-stage clinical programs and early pipeline, including MariTide, among the drivers.",l:"Recorded expense is a fact. Clinical, regulatory, and commercial outcomes remain uncertain.",v:"rd"},
+    {k:"PORTFOLIO DETAIL",t:"Three categories organize the spend",p:"FY2025 R&D: $1.732B Research and Early Pipeline; $4.281B Later-Stage Clinical Programs; $1.259B Marketed Product Support.",l:"The amounts sum to total R&D expense. A finance view tracks spend and timing without treating spend as guaranteed future revenue.",v:"rd-categories"},
+    {k:"RECAP",t:"Keep uncertainty visible",p:"Name the reported spend, period, and category. Label any milestone or outcome case as an assumption.",l:"Do not convert an R&D budget into a guaranteed launch or revenue figure.",v:"milestones"}], quiz:[
+    ["Which FY2025 R&D category was largest?",["Later-Stage Clinical Programs","Research and Early Pipeline","Marketed Product Support","Sales and marketing"],0,"Later-Stage Clinical Programs were $4.281B of total R&D expense."],
+    ["What does higher R&D expense establish by itself?",["More expense was recorded; it does not guarantee commercial success","Each program will be approved","Revenue will rise by the same amount","The investment has no risk"],0,"Spend is reported; program outcomes remain uncertain."]]},  { part:3, title:"Separate GAAP results from adjusted measures", summary:"Label non-GAAP numbers and read the reconciliation.", source:src.q3, note:"Q3 2026 reported results and company-provided reconciliation.", slides:[
+    {k:"BASIS MATTERS",t:"GAAP and non-GAAP answer different questions",p:"For Q3 2026, Amgen reported GAAP operating income of $3.710B and non-GAAP operating income of $4.676B.",l:"Non-GAAP measures exclude specified items under the company’s definitions. Use the reconciliation and keep GAAP visible.",v:"basis"},
+    {k:"EARNINGS QUALITY",t:"Investment gains are not product sales",p:"The Q3 2026 10-Q discusses an unrealized gain on Amgen’s BeOne equity investment; the earnings release reports $3.864B net income.",l:"Read the income statement and cash-flow statement together before drawing conclusions about operating performance or cash generation.",v:"investment-gain"},
+    {k:"RECAP",t:"Label the measure before interpreting it",p:"Say whether a number is GAAP, company-defined non-GAAP, or your own calculation.",l:"That label makes an earnings comparison easier to audit and discuss.",v:"basis"}], quiz:[
+    ["What is the best practice when presenting non-GAAP operating income?",["Label it and review its GAAP reconciliation","Call it the audited GAAP amount","Remove the GAAP comparison","Assume adjustments never change"],0,"Amgen provides a reconciliation to the comparable GAAP result."],
+    ["How should you treat an unrealized investment gain in a product-sales analysis?",["Identify it separately from product sales and operating drivers","Count it as a product launch","Assume it is customer cash","Ignore the 10-Q"],0,"The investment gain is a separate item disclosed in the 10-Q, not product sales.",src.q3q]]},
+  { part:3, title:"Bridge earnings to cash", summary:"Follow operating cash flow, capital expenditure, and working capital.", source:src.q3, note:"The release labels free cash flow non-GAAP and defines its formula.", slides:[
+    {k:"CASH FLOW",t:"Cash is not the same as profit",p:"For Q3 2026, Amgen reported $4.241B net cash from operating activities and $587M of capital expenditures.",l:"Operating cash flow reflects cash movements, including working-capital timing. Capital expenditure is investment cash outflow.",v:"cash"},
+    {k:"COMPANY DEFINITION",t:"Free cash flow subtracts capital expenditure",p:"Amgen defines FCF as operating cash flow less capital expenditures. Q3 2026 FCF was $3.654B, rounded in the release to $3.7B.",l:"The company labels FCF a non-GAAP measure. Show the formula and keep the label attached.",v:"fcf"},
+    {k:"WORKING CAPITAL",t:"Timing can move quarterly cash",p:"Amgen said Q3 2026 FCF was $3.7B versus $4.2B a year earlier, driven by working-capital changes; the prior year benefited from rebate and collection timing.",l:"Ask which movements are timing-related and which may persist. One quarter alone does not establish a full-year trend.",v:"working-capital"}], quiz:[
+    ["How does Amgen define FCF in the Q3 release?",["Operating cash flow minus capital expenditures","Revenue minus R&D","Net income minus dividends","Cash less debt"],0,"The release defines FCF as operating cash flow less capex and calls it non-GAAP."],
+    ["What did Amgen cite as a factor in Q3 FCF’s year-over-year change?",["Working-capital changes and prior-year timing of rebates and collections","A guaranteed annual decline","A new reportable segment","A product unit increase"],0,"Management cited working-capital changes and prior-year timing benefits."]]},
+  { part:3, title:"Read liquidity, debt, and capital plans", summary:"Separate balance-sheet snapshots from annual guidance.", source:src.q3, note:"Balance-sheet facts as of September 30, 2026; guidance as of November 3, 2026.", slides:[
+    {k:"BALANCE SHEET",t:"Liquidity and debt are point-in-time measures",p:"At September 30, 2026, Amgen reported $13.2B cash and cash equivalents and $54.0B debt outstanding.",l:"These are amounts at a date. A treasury lens can also examine maturities, interest rates, currencies, liquidity needs, and operating cash timing.",v:"treasury"},
+    {k:"CAPITAL PLANNING",t:"Guidance is not a completed actual",p:"In November 2026, management expected about $2.6B of 2026 capital expenditures and $38.9B–$39.7B total revenue for the year.",l:"Both figures were company guidance as of November 3, 2026. Keep the date and forward-looking label with the figures.",v:"capital"},
+    {k:"RECAP",t:"Say “as of” when quoting a balance",p:"“As of September 30” identifies cash and debt as snapshots. A quarterly cash flow is a movement; a capex outlook is guidance.",l:"Keep stock measures, flow measures, and outlooks in separate columns when building a model.",v:"treasury"}], quiz:[
+    ["What cash and debt did Amgen report at September 30, 2026?",["$13.2B cash and $54.0B debt","$54.0B cash and $13.2B debt","$9.1B cash and $54.6B debt","$3.7B cash and $4.2B debt"],0,"Those are the reported quarter-end cash and debt balances."],
+    ["How should you describe the ~$2.6B 2026 capex figure?",["Approximate full-year guidance as of Nov. 3, 2026","Audited full-year actual","A Q3 cash balance","A non-GAAP margin"],0,"It is forward-looking 2026 guidance, not a completed-year actual."]]},
+  { part:3, title:"Understand the tax rate and its limits", summary:"Compare a tax provision, effective rate, and forward guidance carefully.", source:src.annual, note:"FY2025 actual; Q3 release provides separate FY2026 guidance.", slides:[
+    {k:"FY2025 ACTUAL",t:"Effective tax rate starts with a ratio",p:"Amgen reported FY2025 income before income taxes of $8.976B and a $1.265B tax provision; the effective tax rate was 14.1%.",l:"Tax provision divided by pre-tax income gives the basic ratio. The 10-K reconciles the effective rate to a 21% federal statutory rate.",v:"tax"},
+    {k:"RECONCILIATION",t:"The rate reflects multiple tax items",p:"The 10-K lists jurisdictional tax effects, tax credits, cross-border rules, and other items in its FY2025 tax-rate reconciliation.",l:"Use the actual reconciliation rather than assuming the statutory rate equals the effective rate. One year does not guarantee the next year’s rate.",v:"tax-bridge"},
+    {k:"GUIDANCE ≠ ACTUAL",t:"Keep forecast and actual periods separate",p:"The Q3 2026 release gave a 14.5%–16.0% range for full-year 2026 GAAP tax-rate guidance, as of November 3, 2026.",l:"That forward-looking range is not a completed-period actual. Label the period and the date of the guidance.",v:"tax-guidance"}], quiz:[
+    ["What effective tax rate did Amgen report for FY2025?",["14.1%","21.0%","24.7%","37.5%"],0,"The FY2025 income-tax reconciliation reports 14.1%."],
+    ["What was the 14.5%–16.0% range in the Q3 2026 release?",["FY2026 GAAP tax-rate guidance","FY2025 audited actual","Q3-only cash tax rate","Operating margin"],0,"It is full-year GAAP tax-rate guidance, not a completed-period actual.",src.q3]]},
+  { part:4, title:"Connect finance paths to FSLDP", summary:"Study FP&A, R&D finance, Treasury, and Tax without assuming placement.", source:src.fslpd, note:"Public posting supports broad program scope; specific teams are not guaranteed.", slides:[
+    {k:"THE POSTING",t:"Start with what the role actually says",p:"The Summer 2027 MBA Intern posting describes broad Finance & Strategy exposure and a multidisciplinary case study covering revenue and expense forecasting, operations, and sales and marketing.",l:"That is the posted scope. It does not guarantee an individual intern a particular team, placement, or project.",v:"roles"},
+    {k:"FINANCE LENSES",t:"Connect each function to a finance question",p:"FP&A asks what changed versus plan. R&D finance asks how spending and timing connect to a portfolio. Treasury asks how cash and capital needs fit together. Tax examines provision, rates, and jurisdictional effects.",l:"These are study frameworks for the areas you named, not claims about Amgen’s confidential workflows. Your supplied flyer names detailed functional areas.",v:"roles"},
+    {k:"RECAP",t:"Make your reasoning visible",p:"Choose one finance question, identify the source facts, state the assumptions you would test, and explain what information you would request next.",l:"Avoid saying you know your placement or an internal process that the public posting does not describe.",v:"forecast"}], quiz:[
+    ["What topics does the posting name for the week-long case study?",["Revenue and expense forecasting, operations, sales and marketing","Only tax audits","Only trial design","Only debt issuance"],0,"Those are the areas explicitly listed in the Summer 2027 posting."],
+    ["What can you safely assume about an intern’s specific finance placement?",["The posting does not guarantee one","Every intern rotates through FP&A, Treasury, Tax, and R&D finance","The posting guarantees Treasury","The flyer guarantees a manager"],0,"The posting describes broad exposure but does not promise a particular placement."]]},
+  { part:4, title:"Capstone: explain a forecast change", summary:"Practice the volume, price, and expense bridge with fictional index inputs.", source:src.fslpd, note:"Illustrative practice case only; not Amgen actuals or guidance.", slides:[
+    {k:"CASE SETUP",t:"Start with the decision and the baseline",p:"Suppose a team asks why modeled operating income changes when volume, net price, and operating costs move. First confirm the baseline, period, and decision.",l:"The next slide uses an index—not Amgen results—to practice how volume and price compound and how cost assumptions affect operating income.",v:"case"},
+    {k:"INTERACTIVE CASE",t:"Move the assumptions",p:"Base revenue index: 100. Base operating-cost index: 70. Adjust volume, net price, and costs to see the modeled result update.",l:"Formula: revenue index = 100 × (1 + volume) × (1 + net price). Operating income index = revenue index − cost index. Inputs are invented for learning.",v:"scenario"},
+    {k:"COMMUNICATE",t:"Explain the bridge, not only the answer",p:"State the assumptions, show the math, name the main sensitivity, and identify what data you would request next—such as product-level mix, deductions, or timing.",l:"Separate company facts from your scenario. Identify missing evidence before making a recommendation.",v:"bridge"}], quiz:[
+    ["In this case, what does revenue index 100 represent?",["A hypothetical starting point","Amgen reported revenue","FY2026 guidance","A 10-K product figure"],0,"The case uses invented index values to practice the formula."],
+    ["Before presenting a recommendation, what should you do?",["State and validate assumptions, period, formula, and missing drivers","Present the output as company guidance","Hide the cost assumptions","Assume volume and price are always additive"],0,"A transparent bridge labels assumptions and identifies what evidence remains to be checked."]]}
+];
+const artMarkup = {
+  statements:'<div class="scene-flow"><div><small>OVER A PERIOD</small><b>Income statement</b><span>Revenue · expenses · profit</span></div><i>→</i><div><small>AT A DATE</small><b>Balance sheet</b><span>Assets · liabilities · equity</span></div><i>→</i><div><small>OVER A PERIOD</small><b>Cash flow</b><span>Cash in · cash out</span></div></div>',
+  segment:'<div class="scene-center"><span class="scene-pill">ONE REPORTABLE SEGMENT</span><b>Human therapeutics</b><small>Product and geographic revenue detail is also disclosed.</small></div>',
+  revenue:'<div class="scene-metrics"><div><small>PRODUCT SALES</small><b>$35.148B</b></div><div><small>OTHER REVENUE</small><b>$1.603B</b></div><div class="scene-total"><small>FY2025 TOTAL</small><b>$36.751B</b></div></div>',
+  drivers:'<div class="scene-metrics"><div><small>VOLUME · FY2025</small><b>+13%</b></div><div><small>NET PRICE · FY2025</small><b>−3%</b></div><div class="scene-total"><small>PRODUCT SALES</small><b>+10%</b></div></div>',
+  repatha:'<div class="scene-center"><span class="scene-pill">Q3 2026</span><b>Repatha · $1.085B</b><small>Sales +37% year over year · primarily volume growth</small></div>',
+  bridge:'<div class="scene-flow"><div><small>OBSERVED</small><b>What changed?</b><span>Keep the period</span></div><i>→</i><div><small>DRIVER</small><b>Why?</b><span>Source-backed explanation</span></div><i>→</i><div><small>FORECAST</small><b>What next?</b><span>Label assumptions</span></div></div>',
+  portfolio:'<div class="scene-metrics"><div><small>Q3 PRODUCT EXAMPLE</small><b>Repatha +37%</b></div><div><small>Q3 PRODUCT EXAMPLE</small><b>Prolia −45%</b></div><div class="scene-total"><small>SAME QUARTER</small><b>Different drivers</b></div></div>',
+  competition:'<div class="scene-flow"><div><small>PRODUCT SALES</small><b>Volume · price</b><span>Track the reported drivers</span></div><i>↔</i><div><small>BIOSIMILAR ENTRY</small><b>Scenario risk</b><span>Timing and access matter</span></div></div>',
+  margins:'<div class="scene-metrics"><div><small>GROSS*</small><b>67.2%</b></div><div><small>OPERATING*</small><b>24.7%</b></div><div class="scene-total"><small>NET*</small><b>21.0%</b></div></div>',
+  "margin-bars":'<div class="scene-flow"><div><small>REVENUE</small><b>$36.751B</b><span>Denominator</span></div><i>→</i><div><small>GROSS PROFIT*</small><b>$24.714B</b><span>Revenue less cost of sales</span></div><i>→</i><div><small>OPERATING INCOME</small><b>$9.080B</b><span>GAAP amount</span></div></div>',
+  denominator:'<div class="scene-metrics"><div><small>FY2025 CALC</small><b>Operating income ÷ total revenue</b></div><div><small>Q3 2026 RELEASE</small><b>Operating income ÷ product sales</b></div><div class="scene-total"><small>ALIGN FIRST</small><b>Period · basis · base</b></div></div>',
+  rd:'<div class="scene-center"><span class="scene-pill">FY2025 GAAP R&D</span><b>$7.272B</b><small>Reported spend · not a guaranteed future return</small></div>',
+  "rd-categories":'<div class="scene-metrics"><div><small>EARLY PIPELINE</small><b>$1.732B</b></div><div><small>LATER-STAGE CLINICAL</small><b>$4.281B</b></div><div class="scene-total"><small>MARKETED SUPPORT</small><b>$1.259B</b></div></div>',
+  milestones:'<div class="scene-flow"><div><small>SPEND</small><b>Budget</b><span>Recorded expense</span></div><i>→</i><div><small>TIMING</small><b>Milestone</b><span>Scenario</span></div><i>→</i><div><small>OUTCOME</small><b>Uncertain</b><span>Not guaranteed</span></div></div>',
+  basis:'<div class="scene-metrics"><div><small>Q3 GAAP OPERATING INCOME</small><b>$3.710B</b></div><div><small>Q3 NON-GAAP OPERATING INCOME</small><b>$4.676B</b></div><div class="scene-total"><small>CHECK</small><b>Reconciliation</b></div></div>',
+  "investment-gain":'<div class="scene-metrics"><div><small>Q3 NET INCOME</small><b>$3.864B</b></div><div><small>UNREALIZED BEONE GAIN</small><b>$1.5B</b></div><div class="scene-total"><small>ASK</small><b>Product or investment?</b></div></div>',
+  cash:'<div class="scene-flow"><div><small>OPERATING CASH FLOW</small><b>$4.241B</b><span>Q3 2026</span></div><i>−</i><div><small>CAPEX</small><b>$0.587B</b><span>Q3 2026</span></div><i>=</i><div><small>FREE CASH FLOW*</small><b>$3.654B</b><span>Company-defined</span></div></div>',
+  fcf:'<div class="scene-center"><span class="scene-pill">Q3 2026 · NON-GAAP</span><b>$3.7B free cash flow</b><small>Operating cash flow less capital expenditures</small></div>',
+  "working-capital":'<div class="scene-flow"><div><small>COLLECTIONS</small><b>Timing</b><span>Cash receipts</span></div><i>↔</i><div><small>REBATES</small><b>Timing</b><span>Sales deductions</span></div><i>→</i><div><small>FCF</small><b>Quarterly change</b><span>Not always a trend</span></div></div>',
+  treasury:'<div class="scene-metrics"><div><small>CASH · 9/30/26</small><b>$13.2B</b></div><div><small>DEBT · 9/30/26</small><b>$54.0B</b></div><div class="scene-total"><small>SNAPSHOT</small><b>Point in time</b></div></div>',
+  capital:'<div class="scene-metrics"><div><small>2026 REVENUE OUTLOOK</small><b>$38.9–$39.7B</b></div><div><small>2026 CAPEX GUIDE</small><b>~$2.6B</b></div><div class="scene-total"><small>AS OF NOV 3</small><b>Guidance ≠ actual</b></div></div>',
+  tax:'<div class="scene-metrics"><div><small>FY2025 TAX PROVISION</small><b>$1.265B</b></div><div><small>PRE-TAX INCOME</small><b>$8.976B</b></div><div class="scene-total"><small>EFFECTIVE RATE</small><b>14.1%</b></div></div>',
+  "tax-bridge":'<div class="scene-flow"><div><small>STATUTORY RATE</small><b>21.0%</b><span>Starting point</span></div><i>→</i><div><small>RECONCILIATION</small><b>Multiple items</b><span>Jurisdictions · credits</span></div><i>→</i><div><small>FY2025 ACTUAL</small><b>14.1%</b><span>Effective rate</span></div></div>',
+  "tax-guidance":'<div class="scene-center"><span class="scene-pill">FY2026 GAAP GUIDANCE</span><b>14.5%–16.0%</b><small>Forward-looking range as of Nov. 3, 2026</small></div>',
+  roles:'<div class="scene-metrics"><div><small>FP&A</small><b>Forecast</b></div><div><small>R&D FINANCE</small><b>Portfolio</b></div><div class="scene-total"><small>TREASURY · TAX</small><b>Cash · provision</b></div></div>',
+  forecast:'<div class="scene-flow"><div><small>ACTUAL</small><b>What happened?</b><span>Verified result</span></div><i>→</i><div><small>DRIVER</small><b>Why?</b><span>Volume · price · cost</span></div><i>→</i><div><small>OUTLOOK</small><b>What next?</b><span>Clear assumptions</span></div></div>',
+  case:'<div class="scene-center"><span class="scene-pill">ILLUSTRATIVE PRACTICE CASE</span><b>100 revenue · 70 costs</b><small>Index units only · not Amgen actuals</small></div>'
+};
+const progressKey = "amgen-finance-101-progress-v1";
+function loadProgress() {
+  try { const x=JSON.parse(localStorage.getItem(progressKey)||"{}"); return {done:Array.isArray(x.done)?x.done:[],scores:x.scores&&typeof x.scores==="object"?x.scores:{}}; }
+  catch(error) { return {done:[],scores:{}}; }
+}
+let savedProgress=loadProgress(), lessonIndex=0, slideIndex=0, questionIndex=0, score=0, answered=false, quizFinished=false;
+const mapEl=document.getElementById("courseMap"), player=document.getElementById("lessonPlayer"), deck=document.getElementById("lessonDeck"), quiz=document.getElementById("lessonQuiz"), navEl=document.getElementById("slideNavigation");
+function persistProgress(){try{localStorage.setItem(progressKey,JSON.stringify(savedProgress));}catch(error){}}
+function firstIncomplete(){const i=lessons.findIndex(x=>!savedProgress.done.includes(x.title));return i<0?0:i;}
+function renderLibrary(){
+  const count=lessons.filter(x=>savedProgress.done.includes(x.title)).length;
+  document.getElementById("libraryProgress").max=lessons.length;document.getElementById("libraryProgress").value=count;
+  document.getElementById("libraryProgressText").textContent=`${count} of ${lessons.length} complete`;
+  document.getElementById("courseContinue").textContent=count===lessons.length?"Review lesson 1":count?`Continue · lesson ${firstIncomplete()+1}`:"Start lesson 1";
+  mapEl.replaceChildren();
+  parts.forEach((part,p)=>{
+    const section=document.createElement("section");section.className="course-part";
+    const head=document.createElement("div");head.className="course-part-head";
+    const num=document.createElement("span");num.className="part-number";num.textContent=`PART 0${p+1}`;
+    const h=document.createElement("h3");h.textContent=part[0];const desc=document.createElement("p");desc.textContent=part[1];head.append(num,h,desc);section.appendChild(head);
+    const list=document.createElement("div");list.className="course-lessons";
+    lessons.forEach((lesson,i)=>{if(lesson.part!==p)return;const done=savedProgress.done.includes(lesson.title),b=document.createElement("button");b.type="button";b.className="lesson-card"+(done?" is-complete":"");b.setAttribute("aria-label",`Open lesson ${i+1}: ${lesson.title}${done?", complete":""}`);
+      const n=document.createElement("span");n.className="lesson-number";n.textContent=String(i+1).padStart(2,"0");const body=document.createElement("span");body.className="lesson-card-body";const title=document.createElement("b");title.textContent=lesson.title;const summary=document.createElement("small");summary.textContent=lesson.summary;body.append(title,summary);const status=document.createElement("span");status.className="lesson-state";status.textContent=done?`✓ ${savedProgress.scores[lesson.title]||0}/2`:"Open →";b.append(n,body,status);b.addEventListener("click",()=>openLesson(i));list.appendChild(b);});
+    section.append(head,list);mapEl.appendChild(section);
   });
-  if (savedAnswer !== null) {
-    const correct = savedAnswer === lesson.answer;
-    lessonFeedback.textContent = (correct ? "Correct. " : "Review this point. The best answer is: " + lesson.options[lesson.answer] + ". ") + lesson.feedback;
-  }
-  if (studyIndex === 6) updateMarginLab();
 }
-
-function answerLesson(answerIndex) {
-  if (studyAnswers[studyIndex] !== null) return;
-  studyAnswers[studyIndex] = answerIndex;
-  renderLesson();
+function openLesson(i){lessonIndex=i;slideIndex=0;questionIndex=0;score=0;answered=false;quizFinished=false;player.hidden=false;quiz.hidden=true;deck.hidden=false;renderSlide();player.scrollIntoView({behavior:"smooth",block:"start"});}
+function renderSlide(){
+  const lesson=lessons[lessonIndex],slide=lesson.slides[slideIndex];
+  document.getElementById("lessonCounter").textContent=`Lesson ${lessonIndex+1} of ${lessons.length} · ${lesson.title}`;
+  document.getElementById("lessonEvidence").textContent=slide.k;
+  document.getElementById("slideKicker").textContent=`PART 0${lesson.part+1} · ${slide.k}`;
+  document.getElementById("slideTitle").textContent=slide.t;document.getElementById("slideStory").textContent=slide.p;document.getElementById("slideLens").textContent=slide.l;
+  const source=document.getElementById("slideSource");source.href=lesson.source.url;source.textContent=`Source: ${lesson.source.name} ↗`;
+  document.getElementById("slideSourceNote").textContent=lesson.note;document.getElementById("slideCounter").textContent=`Slide ${slideIndex+1} of ${lesson.slides.length}`;
+  const progress=document.getElementById("lessonProgress");progress.max=lesson.slides.length;progress.value=slideIndex+1;
+  document.getElementById("deckPrevious").disabled=slideIndex===0;document.getElementById("deckNext").textContent=slideIndex===lesson.slides.length-1?"Take lesson check":"Next";
+  navEl.replaceChildren();lesson.slides.forEach((x,i)=>{const d=document.createElement("button");d.type="button";d.className="deck-dot"+(i===slideIndex?" active":"")+(i<slideIndex?" viewed":"");d.setAttribute("aria-label",`Slide ${i+1}: ${x.t}`);d.setAttribute("aria-current",i===slideIndex?"step":"false");d.title=x.t;d.addEventListener("click",()=>{slideIndex=i;renderSlide();});navEl.appendChild(d);});
+  const art=document.getElementById("lessonVisual");art.innerHTML=artMarkup[slide.v]||"";art.className=`lesson-art scene-${slide.v}`;if(slide.v==="scenario")bindScenario(art);
 }
-
-function finishStudy() {
-  const score = studyAnswers.reduce((total, answer, index) => total + (answer === studyLessons[index].answer ? 1 : 0), 0);
-  lessonEvidence.textContent = "GUIDED COURSE COMPLETE";
-  lessonCounter.textContent = "All " + studyLessons.length + " steps";
-  courseProgress.value = studyLessons.length;
-  courseProgressText.textContent = "Quick-check score: " + score + " / " + studyLessons.length;
-  lessonTitle.textContent = "You completed the guided path";
-  lessonFact.textContent = "You covered Amgen’s business description, stated mission and values, reporting detail, FSLDP posting and flyer, FY2025 financials, Q3 2026 results, management guidance, and product-level competition.";
-  lessonExplanation.textContent = "Use the capstone quiz below to revisit the facts. For interview answers, cite the period and source, and label your own analysis separately from company statements.";
-  lessonSource.href = amgenSources.annual.url;
-  lessonSource.textContent = "Return to the FY2025 Form 10-K ↗";
-  lessonSourceNote.textContent = "You can retake the lessons or continue to the final review.";
-  lessonQuestion.textContent = "Next: take the final knowledge check.";
-  lessonOptions.replaceChildren();
-  lessonFeedback.replaceChildren();
-  marginLab.hidden = true;
-  lessonPrevious.hidden = true;
-  lessonNext.hidden = true;
-  restartCourse.hidden = false;
-  courseFinalLink.hidden = false;
+function bindScenario(art){
+  art.innerHTML='<div class="scenario-controls"><label>Volume change <output id="sVolOut">+4%</output><input id="sVol" type="range" min="-10" max="15" value="4"></label><label>Net-price change <output id="sPriceOut">−2%</output><input id="sPrice" type="range" min="-10" max="8" value="-2"></label><label>Operating-cost change <output id="sCostOut">+3%</output><input id="sCost" type="range" min="-5" max="15" value="3"></label><div class="scenario-result"><span>REVENUE INDEX</span><b id="sRevenue">101.92</b><span>OPERATING INCOME INDEX</span><b id="sIncome">29.82</b><small>Illustrative only · base revenue 100 · base costs 70</small></div></div>';
+  const v=art.querySelector("#sVol"),p=art.querySelector("#sPrice"),c=art.querySelector("#sCost");function update(){const a=Number(v.value),b=Number(p.value),d=Number(c.value),r=100*(1+a/100)*(1+b/100),o=r-70*(1+d/100);art.querySelector("#sVolOut").textContent=`${a>0?"+":""}${a}%`;art.querySelector("#sPriceOut").textContent=`${b>0?"+":"−"}${Math.abs(b)}%`;art.querySelector("#sCostOut").textContent=`${d>0?"+":""}${d}%`;art.querySelector("#sRevenue").textContent=r.toFixed(2);art.querySelector("#sIncome").textContent=o.toFixed(2);} [v,p,c].forEach(x=>x.addEventListener("input",update));update();
 }
-
-function updateMarginLab() {
-  const metric = document.getElementById("marginMetric").value;
-  const metrics = {
-    gross: { name: "Gross margin", formula: "($36.751B − $12.037B) ÷ $36.751B", value: (36.751 - 12.037) / 36.751 * 100 },
-    operating: { name: "Operating margin", formula: "$9.080B ÷ $36.751B", value: 9.080 / 36.751 * 100 },
-    net: { name: "Net margin", formula: "$7.711B ÷ $36.751B", value: 7.711 / 36.751 * 100 }
-  };
-  const selected = metrics[metric];
-  document.getElementById("marginOutput").textContent = selected.name + ": " + selected.value.toFixed(1) + "%";
-  document.getElementById("marginFormula").textContent = selected.formula + " = " + selected.value.toFixed(1) + "%. Calculated from filed GAAP amounts.";
+function renderLessonQuiz(){
+  const lesson=lessons[lessonIndex],item=lesson.quiz[questionIndex];answered=false;
+  document.getElementById("lessonQuizLabel").textContent=`LESSON CHECK · ${lesson.title}`;document.getElementById("lessonQuizProgress").textContent=`Question ${questionIndex+1} of ${lesson.quiz.length}`;document.getElementById("lessonQuizQuestion").textContent=item[0];document.getElementById("lessonQuizFeedback").replaceChildren();document.getElementById("lessonQuizScore").textContent=`Score: ${score}`;
+  const next=document.getElementById("lessonQuizNext");next.disabled=true;next.textContent="Next question";const opts=document.getElementById("lessonQuizOptions");opts.replaceChildren();item[1].forEach((choice,j)=>{const b=document.createElement("button");b.type="button";b.className="quiz-option";b.textContent=choice;b.addEventListener("click",()=>answerLessonQuiz(j));opts.appendChild(b);});
 }
-
-lessonPrevious.addEventListener("click", () => { if (studyIndex > 0) { studyIndex -= 1; renderLesson(); } });
-lessonNext.addEventListener("click", () => {
-  if (studyAnswers[studyIndex] === null) return;
-  if (studyIndex < studyLessons.length - 1) { studyIndex += 1; renderLesson(); } else finishStudy();
-});
-restartCourse.addEventListener("click", () => { studyIndex = 0; studyAnswers = Array(studyLessons.length).fill(null); renderLesson(); });
-document.getElementById("marginMetric").addEventListener("change", updateMarginLab);
-renderLesson();
-
-(async function refreshOfficialNews() {
-  try {
-    const response = await fetch("./news.json", { cache: "no-store" });
-    if (!response.ok) return;
-    const data = await response.json();
-    if (!Array.isArray(data.items) || !data.items.length) return;
-    const cards = document.getElementById("newsCards");
-    const safeItems = data.items.slice(0, 6).filter(item => {
-      if (!item || !item.title || !item.link) return false;
-      try {
-        const url = new URL(item.link);
-        return url.protocol === "https:" && (url.hostname === "amgen.com" || url.hostname.endsWith(".amgen.com"));
-      } catch (error) { return false; }
-    });
-    if (!safeItems.length) return;
-    cards.replaceChildren();
-    safeItems.forEach(item => {
-      const card = document.createElement("article"); card.className = "news-card";
-      const tag = document.createElement("div"); tag.className = "tag"; tag.textContent = (item.publishedAt || "Recent") + " · " + (item.category || "Amgen release");
-      const title = document.createElement("h3"); title.textContent = item.title;
-      const summary = document.createElement("p"); summary.textContent = item.summary || "Open Amgen’s release for the company-reported details.";
-      const link = document.createElement("a"); link.href = item.link; link.target = "_blank"; link.rel = "noopener"; link.textContent = "Read official release ↗";
-      card.append(tag, title, summary, link); cards.appendChild(card);
-    });
-    const date = new Date(data.updatedAt);
-    if (!Number.isNaN(date.getTime())) {
-      const formatted = new Intl.DateTimeFormat("en-US", { month: "long", day: "numeric", year: "numeric", timeZone: "America/Indianapolis" }).format(date);
-      document.getElementById("newsUpdated").textContent = "Saved news snapshot reviewed " + formatted + " · " + safeItems.length + " releases · Amgen Investor Relations source.";
-    }
-  } catch (error) {
-    // Keep the last saved, source-linked cards visible when refresh data is unavailable.
-  }
-})();
-
-function renderCurrentDate() {
-  const now = new Date();
-  const shortDate = new Intl.DateTimeFormat("en-US", { month: "short", day: "numeric", year: "numeric" }).format(now).toUpperCase();
-  const fullDate = new Intl.DateTimeFormat("en-US", { month: "long", day: "numeric", year: "numeric" }).format(now);
-  const isoDate = [now.getFullYear(), String(now.getMonth() + 1).padStart(2, "0"), String(now.getDate()).padStart(2, "0")].join("-");
-  const badge = document.getElementById("todayDate");
-  const footerDate = document.getElementById("currentDate");
-  if (badge) { badge.textContent = "TODAY · " + shortDate; badge.dateTime = isoDate; }
-  if (footerDate) { footerDate.textContent = fullDate; footerDate.dateTime = isoDate; }
-}
-renderCurrentDate();
-window.setInterval(renderCurrentDate, 60 * 1000);
+function startLessonQuiz(){deck.hidden=true;quiz.hidden=false;questionIndex=0;score=0;quizFinished=false;renderLessonQuiz();}
+function answerLessonQuiz(picked){if(answered)return;answered=true;const lesson=lessons[lessonIndex],item=lesson.quiz[questionIndex];if(picked===item[2])score++;Array.from(document.getElementById("lessonQuizOptions").children).forEach((b,i)=>{b.disabled=true;if(i===item[2])b.classList.add("correct");else if(i===picked)b.classList.add("incorrect");});const text=document.createElement("p");text.textContent=(picked===item[2]?"Correct. ":`Review this point. The best answer is: ${item[1][item[2]]}. `)+item[3];const link=document.createElement("a");link.href=item[4]?item[4].url:lesson.source.url;link.target="_blank";link.rel="noopener";link.textContent="Source: "+(item[4]?item[4].name:lesson.source.name)+" ↗";document.getElementById("lessonQuizFeedback").replaceChildren(text,link);document.getElementById("lessonQuizScore").textContent=`Score: ${score}`;document.getElementById("lessonQuizNext").disabled=false;}
+function finishQuiz(){const lesson=lessons[lessonIndex];if(!savedProgress.done.includes(lesson.title))savedProgress.done.push(lesson.title);savedProgress.scores[lesson.title]=score;persistProgress();renderLibrary();quizFinished=true;document.getElementById("lessonQuizLabel").textContent="LESSON COMPLETE";document.getElementById("lessonQuizProgress").textContent="2 questions answered";document.getElementById("lessonQuizQuestion").textContent=`You scored ${score} of 2 · ${lesson.title}`;document.getElementById("lessonQuizOptions").replaceChildren();document.getElementById("lessonQuizFeedback").textContent=score===2?"Excellent recall. Continue to the next lesson or revisit another part.":"Review the explanations and cited source, then revisit this lesson when ready.";document.getElementById("lessonQuizScore").textContent=`Saved score: ${score} / 2`;const b=document.getElementById("lessonQuizNext");b.disabled=false;b.textContent=lessonIndex<lessons.length-1?`Continue · lesson ${lessonIndex+2}`:"Back to course library";}
+function renderCurrentDate(){const now=new Date(),short=new Intl.DateTimeFormat("en-US",{month:"short",day:"numeric",year:"numeric"}).format(now).toUpperCase(),full=new Intl.DateTimeFormat("en-US",{month:"long",day:"numeric",year:"numeric"}).format(now),iso=[now.getFullYear(),String(now.getMonth()+1).padStart(2,"0"),String(now.getDate()).padStart(2,"0")].join("-");const badge=document.getElementById("todayDate"),footer=document.getElementById("currentDate");if(badge){badge.textContent="TODAY · "+short;badge.dateTime=iso;}if(footer){footer.textContent=full;footer.dateTime=iso;}}
+function renderNews(data){const cards=document.getElementById("newsCards"),items=data.items.slice(0,6).filter(x=>{try{const u=new URL(x.link);return u.protocol==="https:"&&(u.hostname==="sec.gov"||u.hostname.endsWith(".sec.gov")||u.hostname==="amgen.com"||u.hostname.endsWith(".amgen.com"));}catch(error){return false;}});if(!items.length)return;cards.replaceChildren();items.forEach(x=>{const card=document.createElement("article");card.className="news-card";const tag=document.createElement("div");tag.className="tag";tag.textContent=`${x.publishedAt||"Recent"} · ${x.category||"Amgen release"}`;const h=document.createElement("h3");h.textContent=x.title;const p=document.createElement("p");p.textContent=x.summary||"Open Amgen’s original release for the company-reported details.";const a=document.createElement("a");a.href=x.link;a.target="_blank";a.rel="noopener";a.textContent="Read official release ↗";card.append(tag,h,p,a);cards.appendChild(card);});const d=new Date(data.updatedAt);if(!Number.isNaN(d.getTime())){const date=new Intl.DateTimeFormat("en-US",{month:"long",day:"numeric",year:"numeric",timeZone:"America/Indianapolis"}).format(d);document.getElementById("newsUpdated").textContent=`Saved news snapshot checked ${date} · ${items.length} releases · Amgen Investor Relations source.`;}}
+document.getElementById("courseContinue").addEventListener("click",()=>openLesson(firstIncomplete()));document.getElementById("backToLibrary").addEventListener("click",()=>{player.hidden=true;renderLibrary();mapEl.scrollIntoView({behavior:"smooth",block:"start"});});document.getElementById("deckPrevious").addEventListener("click",()=>{if(slideIndex>0){slideIndex--;renderSlide();}});document.getElementById("deckNext").addEventListener("click",()=>{if(slideIndex<lessons[lessonIndex].slides.length-1){slideIndex++;renderSlide();}else startLessonQuiz();});
+document.getElementById("lessonQuizNext").addEventListener("click",()=>{if(quizFinished){if(lessonIndex<lessons.length-1)openLesson(lessonIndex+1);else{player.hidden=true;renderLibrary();mapEl.scrollIntoView({behavior:"smooth",block:"start"});}return;}if(!answered)return;if(questionIndex<1){questionIndex++;renderLessonQuiz();}else finishQuiz();});
+renderLibrary();renderCurrentDate();window.setInterval(renderCurrentDate,60000);
+(async()=>{try{const r=await fetch("./news.json",{cache:"no-store"});if(r.ok)renderNews(await r.json());}catch(error){/* Keep the saved source-linked news snapshot visible. */}})();
